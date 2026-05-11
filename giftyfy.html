@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Giftyfy</title>
+ 
+  <style>
+  *{
+   margin:0;
+   padding:0;
+   box-sizing:border-box;
+   font-family:'Poppins',sans-serif;
+  }
+
+  body{
+   background:url('https://i.pinimg.com/1200x/ee/f9/7a/eef97a9aa030b17fd5a0247ef6274cbf.jpg') no-repeat center center fixed;
+   background-size:cover;
+   color:#fc94af;
+   text-align:center;
+  }
+
+  /* LOGIN */
+
+  .login{
+   height:100vh;
+   display:flex;
+   justify-content:center;
+   align-items:center;
+  }
+
+  .login-box{
+   background:white;
+   padding:40px;
+   border-radius:25px;
+   box-shadow:0 8px 25px rgba(0,0,0,0.2);
+   width:320px;
+  }
+
+  input{
+   width:100%;
+   padding:10px;
+   margin:10px 0;
+   border-radius:20px;
+   border:1px solid #111;
+  }
+
+  button{
+   background:#f79ac0;
+   color:white;
+   border:none;
+   border-radius:30px;
+   padding:12px 25px;
+   cursor:pointer;
+   transition:0.3s;
+  }
+
+  button:hover{
+   background:#fd5da8;
+  }
+
+  /* INTRO */
+
+  .intro{
+   position:fixed;
+   inset:0;
+   background:#fdfce8;
+   display:none;
+   flex-direction:column;
+   justify-content:center;
+   align-items:center;
+   z-index:10;
+   animation:fadeOut 1s forwards;
+   animation-delay:3s;
+  }
+
+  .gift{
+   font-size:80px;
+   animation:bounce 1.5s infinite;
+  }
+
+  @keyframes bounce{
+   0%,100%{transform:translateY(0);}
+   50%{transform:translateY(-20px);}
+  }
+
+  @keyframes fadeOut{
+   to{opacity:0;visibility:hidden;}
+  }
+
+  /* APP */
+
+  .app{
+   display:none;
+   max-width:900px;
+   margin:auto;
+   padding:40px 20px;
+  }
+
+  .step{
+   display:none;
+   background:white;
+   padding:40px;
+   border-radius:25px;
+   box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  .step.active{
+   display:block;
+  }
+
+  /* OPTIONS COLUMN */
+
+  .options{
+   display:flex;
+   flex-direction:column;
+   gap:12px;
+   margin-top:20px;
+   align-items:center;
+  }
+
+  .option{
+   width:220px;
+   padding:10px;
+   border:2px solid #c7a07a;
+   border-radius:30px;
+   cursor:pointer;
+   transition:0.3s;
+  }
+
+  .option.selected{
+   background:#c7a07a;
+   color:white;
+  }
+
+  .option:hover{
+   background:#e8d5c0;
+  }
+
+  .buttons{
+   margin-top:25px;
+  }
+
+  .result a{
+   display:inline-block;
+   margin-top:25px;
+   background:#391e10;
+   color:#fdfce8;
+   padding:14px 30px;
+   border-radius:30px;
+   text-decoration:none;
+  }
+
+  </style>
+ </head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login" id="loginPage">
+
+<div class="login-box">
+
+<h2>Welcome to Giftyfy</h2>
+
+<input type="text" id="username" placeholder="Enter your name">
+
+<input type="email" id="email" placeholder="Enter your email">
+
+<input type="password" id="password" placeholder="Enter password">
+
+<p style="font-size:12px;color:#666">
+Password must contain:<br>
+• Minimum 8 characters<br>
+• 1 uppercase letter<br>
+• 1 number
+</p>
+
+<button onclick="startApp()">Login</button>
+
+</div>
+</div>
+
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+<div class="gift">🎁</div>
+<h1>Giftyfy</h1>
+<p>Find the perfect gift in just 2 minutes!</p>
+</div>
+
+
+<!-- MAIN APP -->
+
+<div class="app" id="app">
+
+<!-- STEP 1 -->
+
+<div class="step active">
+<h2>What's the occasion?</h2>
+
+<div class="options">
+<div class="option">Birthday</div>
+<div class="option">Wedding</div>
+<div class="option">Anniversary</div>
+<div class="option">New Job</div>
+<div class="option">Festival</div>
+<div class="option">Housewarming</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="step">
+<h2>Who’s the lucky receiver?</h2>
+
+<div class="options">
+<div class="option">Partner</div>
+<div class="option">Friend</div>
+<div class="option">Sibling</div>
+<div class="option">Parents</div>
+<div class="option">Colleague</div>
+<div class="option">Myself</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 3 AGE -->
+
+<div class="step">
+<h2>Select Age Group</h2>
+
+<div class="options">
+<div class="option">Kids (0-12)</div>
+<div class="option">Teen (13-19)</div>
+<div class="option">Young Adult (20-30)</div>
+<div class="option">Adult (31-50)</div>
+<div class="option">Senior (50+)</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 4 GENDER -->
+
+<div class="step">
+<h2>Select Gender</h2>
+
+<div class="options">
+<div class="option">Male</div>
+<div class="option">Female</div>
+<div class="option">Other</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 5 INTEREST -->
+
+<div class="step">
+<h2>What are they into? (Select up to 3)</h2>
+
+<div class="options multi">
+<div class="option">Books</div>
+<div class="option">Fitness</div>
+<div class="option">Fashion</div>
+<div class="option">Tech</div>
+<div class="option">Travel</div>
+<div class="option">Coffee</div>
+<div class="option">Music</div>
+<div class="option">Gaming</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 6 BUDGET -->
+
+<div class="step">
+<h2>Select your budget</h2>
+
+<div class="options">
+<div class="option">Under ₹500</div>
+<div class="option">₹500-1000</div>
+<div class="option">₹1000-2000</div>
+<div class="option">₹2000-3000</div>
+<div class="option">₹3000-5000</div>
+<div class="option">₹5000+</div>
+</div>
+
+<div class="buttons">
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+
+<!-- STEP 7 AVOID -->
+
+<div class="step">
+<h2>Anything to avoid? (Optional)</h2>
+
+<div class="options multi">
+<div class="option">No Candles</div>
+<div class="option">No Sweets</div>
+<div class="option">No Fragrance</div>
+<div class="option">Picky about Fashion</div>
+<div class="option">Has Skincare Routine</div>
+</div>
+
+<div class="buttons">
+<button onclick="showResult()">Find Gift</button>
+</div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div class="step result"></div>
+
+</div>
+
+
+<script>
+
+let steps=document.querySelectorAll('.step');
+let current=0;
+
+let answers={
+interest:[],
+budget:"",
+name:"",
+age:"",
+gender:""
+};
+
+
+/* LOGIN VALIDATION */
+
+function startApp(){
+
+const name=document.getElementById("username").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+const namePattern=/^[A-Za-z ]{3,}$/;
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const passwordPattern=/^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+if(!namePattern.test(name)){
+alert("Username must contain only letters and minimum 3 characters.");
+return;
+}
+
+if(!emailPattern.test(email)){
+alert("Enter a valid email.");
+return;
+}
+
+if(!passwordPattern.test(password)){
+alert("Password must be 8 characters with 1 uppercase letter and 1 number.");
+return;
+}
+
+answers.name=name;
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("intro").style.display="flex";
+
+setTimeout(()=>{
+document.getElementById("app").style.display="block";
+},3000);
+
+}
+
+
+/* NEXT STEP */
+
+function next(){
+
+if(current>=steps.length-1) return;
+
+saveAnswers();
+
+steps[current].classList.remove('active');
+
+current++;
+
+steps[current].classList.add('active');
+
+}
+
+
+/* SAVE ANSWERS */
+
+function saveAnswers(){
+
+const activeStep=steps[current];
+const selected=activeStep.querySelectorAll('.selected');
+
+if(activeStep.innerText.includes("Age Group")){
+if(selected[0]) answers.age=selected[0].innerText;
+}
+
+if(activeStep.innerText.includes("Gender")){
+if(selected[0]) answers.gender=selected[0].innerText;
+}
+
+if(activeStep.innerText.includes("into")){
+answers.interest=[];
+selected.forEach(s=>answers.interest.push(s.innerText));
+}
+
+if(activeStep.innerText.includes("budget")){
+if(selected[0]) answers.budget=selected[0].innerText;
+}
+
+}
+
+
+/* RESULT */
+
+function showResult(){
+
+saveAnswers();
+
+steps[current].classList.remove('active');
+
+current++;
+
+steps[current].classList.add('active');
+
+generateSuggestions();
+
+}
+
+
+function generateSuggestions(){
+
+let suggestions=[];
+let interest=answers.interest;
+let budget=answers.budget;
+
+if(interest.includes("Books")) suggestions.push("Bestselling Novel Collection");
+if(interest.includes("Fitness")) suggestions.push("Premium Gym Water Bottle");
+if(interest.includes("Fashion")) suggestions.push("Minimalist Gold Jewelry");
+if(interest.includes("Tech")) suggestions.push("Wireless Bluetooth Earbuds");
+if(interest.includes("Travel")) suggestions.push("Travel Organizer Kit");
+if(interest.includes("Coffee")) suggestions.push("Luxury Coffee Hamper");
+if(interest.includes("Music")) suggestions.push("Portable Bluetooth Speaker");
+if(interest.includes("Gaming")) suggestions.push("Gaming Accessories Combo");
+
+if(suggestions.length===0){
+suggestions=["Luxury Gift Hamper","Personalised Photo Frame","Premium Chocolate Box"];
+}
+
+let resultBox=document.querySelector('.result');
+
+let html=`<h2>🎉 Perfect Matches Found, ${answers.name}!</h2>`;
+html+=`<p>Receiver: ${answers.gender} | Age: ${answers.age}</p>`;
+html+=`<p>Here are gift ideas for you:</p>`;
+
+html+=`<ul style="margin-top:20px;list-style:none;">`;
+
+suggestions.slice(0,5).forEach(item=>{
+html+=`<li style="margin:10px 0;font-weight:500;">✨ ${item}</li>`;
+});
+
+html+=`</ul>`;
+
+let searchQuery=suggestions[0]+" "+budget;
+
+let amazonLink="https://www.amazon.in/s?k="+encodeURIComponent(searchQuery);
+
+html+=`<a href="${amazonLink}" target="_blank">View on Amazon</a>`;
+
+resultBox.innerHTML=html;
+
+}
+
+
+/* OPTION SELECT */
+
+document.querySelectorAll('.option').forEach(opt=>{
+
+opt.onclick=()=>{
+
+const parent=opt.parentElement;
+
+if(parent.classList.contains('multi')){
+
+const selected=parent.querySelectorAll('.selected');
+
+if(!opt.classList.contains('selected') && selected.length>=3) return;
+
+}else{
+
+parent.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+
+}
+
+opt.classList.toggle('selected');
+
+};
+
+});
+
+
+/* ENTER KEY NAVIGATION */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+if(document.getElementById("loginPage").style.display!=="none"){
+startApp();
+return;
+}
+
+if(current < steps.length-1){
+next();
+}else{
+showResult();
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
